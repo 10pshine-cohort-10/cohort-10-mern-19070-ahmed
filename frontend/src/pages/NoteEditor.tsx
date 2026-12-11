@@ -16,21 +16,11 @@ function NoteEditor() {
   return (
     <div>
       <h1>Create New Note</h1>
-
       <form onSubmit={handleSave}>
-        <input
-          type="text"
-          placeholder="Enter note title"
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          required
-        />
-        <textarea
-          placeholder="Write your note here..."
-          value={content}
-          onChange={(event) => setContent(event.target.value)}
-          required
-        />
+        <input type="text" placeholder="Enter note title" value={title}
+          onChange={(event) => setTitle(event.target.value)} required />
+        <textarea placeholder="Write your note here..." value={content}
+          onChange={(event) => setContent(event.target.value)} required />
         <button type="submit">Save Note</button>
         <button type="button" onClick={() => navigate('/dashboard')}>
           Cancel
