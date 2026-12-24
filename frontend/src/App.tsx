@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
@@ -11,6 +12,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Navigate to="/login" replace />} />
+
       <Route
         path="/login"
         element={
@@ -21,6 +23,7 @@ function AppRoutes() {
           />
         }
       />
+
       <Route
         path="/signup"
         element={
@@ -30,6 +33,7 @@ function AppRoutes() {
           />
         }
       />
+
       <Route path="/dashboard" element={<Dashboard />} />
       <Route path="/note-editor" element={<NoteEditor />} />
       <Route path="/profile" element={<Profile />} />
