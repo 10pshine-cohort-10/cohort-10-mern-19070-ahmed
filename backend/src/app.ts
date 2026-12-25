@@ -1,63 +1,14 @@
-
-import "dotenv/config";
-
-import express from "express";
-import cors from "cors";
-import cookieParser from "cookie-parser";
-import pinoHttp from "pino-http";
-import pino from "pino";
+import express from 'express';
+import healthRoutes from './routes/health.routes';
 
 const app = express();
 
-// Logger
-const logger = pino({
-  level: process.env.LOG_LEVEL || "info",
-});
-
-// Middleware
-app.use(
-  cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
-    credentials: true,
-  })
-);
-
 app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
-app.use(pinoHttp({ logger }));
+app.use('/health', healthRoutes);
 
-// Health check route
-app.get("/api/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "Backend is running successfully!",
-  });
-});
+import authRoutes from './routes/auth.routes';
 
-// 404 handler
-app.use((req, res) => {
-  res.status(404).json({
-    success: false,
-    message: "Route not found",
-  });
-});
-
-// Global error handler
-app.use(
-  (
-    err: Error,
-    req: express.Request,
-    res: express.Response,
-    next: express.NextFunction
-  ) => {
-    req.log.error(err);
-
-    res.status(500).json({
-      success: false,
-      message: "Internal server error",
-    });
-  }
-);
+// baqi middlewares aur healthRoutes ke neechay:
+app.use('/api/auth', authRoutes);
 
 export default app;
