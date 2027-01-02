@@ -28,8 +28,8 @@ function AppRoutes() {
         path="/signup"
         element={
           <Signup
-            onAuthSuccess={() => navigate('/dashboard')}
-            onGoogleAuth={() => navigate('/dashboard')}
+            onAuthSuccess={() => navigate('/login')}
+            onGoogleAuth={() => navigate('/login')}
           />
         }
       />
